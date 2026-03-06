@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant U as Usuario
+    participant VC as VetController
+    participant VR as VetRepository
+    participant DB as Base de Datos
+
+    U->>VC: GET /vets.html (o /vets para JSON)
+    VC->>VR: findAll() con paginación
+    VR->>DB: SELECT vets
+    DB-->>VR: lista de vets
+    VR-->>VC: vets
+    VC-->>U: Vista con lista de veterinarios

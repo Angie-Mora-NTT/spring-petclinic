@@ -36,6 +36,15 @@ import org.springframework.data.jpa.repository.Query;
  * @author Michael Isvy
  * @author Wick Dynex
  */
+/**
+ * Repository interface for {@link Owner} entities.
+ * 
+ * Provides data access operations for retrieving and managing owner records
+ * in the pet clinic system. This interface extends {@link JpaRepository} to inherit
+ * standard CRUD operations and pagination support.
+ * 
+ * @author Spring PetClinic Team
+ */
 public interface OwnerRepository extends JpaRepository<Owner, Integer> {
 
 	/**
@@ -62,4 +71,7 @@ public interface OwnerRepository extends JpaRepository<Owner, Integer> {
 	 */
 	Optional<Owner> findById(@Nonnull Integer id);
 
+	
+
 }
+System.out.println("Hola mundo");

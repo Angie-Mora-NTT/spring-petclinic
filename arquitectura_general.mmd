@@ -1,0 +1,23 @@
+graph TB
+    A[Usuario] --> B[Controladores Spring MVC]
+    B --> C[OwnerController]
+    B --> D[PetController]
+    B --> E[VisitController]
+    B --> F[VetController]
+    B --> G[WelcomeController]
+    
+    C --> H[OwnerRepository]
+    D --> H
+    D --> I[PetTypeRepository]
+    E --> H
+    F --> J[VetRepository]
+    
+    H --> K[JPA/Hibernate]
+    I --> K
+    J --> K
+    
+    K --> L[Base de Datos]
+    L --> M[(H2/MySQL/PostgreSQL)]
+    
+    B --> N[Thymeleaf Templates]
+    N --> O[Vistas HTML]

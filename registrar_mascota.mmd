@@ -1,0 +1,40 @@
+sequenceDiagram
+    participant U as Usuario
+    participant OC as OwnerController
+    participant OR as OwnerRepository
+    participant PC as PetController
+    participant PTR as PetTypeRepository
+    participant DB as Base de Datos
+
+    U->>OC: GET /owners/new
+    OC-->>U: Formulario crear owner
+    
+    U->>OC: POST /owners/new (datos owner)
+    OC->>OR: save(owner)
+    OR->>DB: INSERT owner
+    DB-->>OR: OK
+    OR-->>OC: owner guardado
+    OC-->>U: Redirect /owners/{ownerId}
+    
+    U->>PC: GET /owners/{ownerId}/pets/new
+    PC->>OR: findById(ownerId)
+    OR->>DB: SELECT owner
+    DB-->>OR: owner
+    OR-->>PC: owner
+    PC-->>U: Formulario crear pet
+    
+    U->>PC: POST /owners/{ownerId}/pets/new (datos pet)
+    PC->>OR: findById(ownerId)
+    OR->>DB: SELECT owner
+    DB-->>OR: owner
+    OR-->>PC: owner
+    PC->>PTR: findPetTypes()
+    PTR->>DB: SELECT pet_types
+    DB-->>PTR: tipos
+    PTR-->>PC: tipos
+    PC->>PC: Validar pet
+    PC->>OR: save(owner con nueva pet)
+    OR->>DB: INSERT pet
+    DB-->>OR: OK
+    OR-->>PC: OK
+    PC-->>U: Redirect /owners/{ownerId}

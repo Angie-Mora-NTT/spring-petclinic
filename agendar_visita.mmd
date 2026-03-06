@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant U as Usuario
+    participant VC as VisitController
+    participant OR as OwnerRepository
+    participant DB as Base de Datos
+
+    U->>VC: GET /owners/{ownerId}/pets/{petId}/visits/new
+    VC->>OR: findById(ownerId)
+    OR->>DB: SELECT owner
+    DB-->>OR: owner
+    OR-->>VC: owner
+    VC->>VC: Obtener pet de owner
+    VC-->>U: Formulario crear visit
+    
+    U->>VC: POST /owners/{ownerId}/pets/{petId}/visits/new (datos visit)
+    VC->>OR: findById(ownerId)
+    OR->>DB: SELECT owner
+    DB-->>OR: owner
+    OR-->>VC: owner
+    VC->>VC: Validar visit
+    VC->>OR: save(owner con nueva visit)
+    OR->>DB: INSERT visit
+    DB-->>OR: OK
+    OR-->>VC: OK
+    VC-->>U: Redirect /owners/{ownerId}

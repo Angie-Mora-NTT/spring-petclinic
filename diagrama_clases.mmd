@@ -1,0 +1,58 @@
+classDiagram
+    class NamedEntity {
+        +String name
+    }
+    
+    class Person {
+        +String firstName
+        +String lastName
+    }
+    
+    class BaseEntity {
+        +Integer id
+    }
+    
+    class Owner {
+        +String address
+        +String city
+        +String telephone
+        +List~Pet~ pets
+        +addPet(Pet pet)
+    }
+    
+    class Pet {
+        +LocalDate birthDate
+        +PetType type
+        +Set~Visit~ visits
+        +addVisit(Visit visit)
+    }
+    
+    class Visit {
+        +LocalDate date
+        +String description
+    }
+    
+    class Vet {
+        +Set~Specialty~ specialties
+        +addSpecialty(Specialty specialty)
+    }
+    
+    class Specialty {
+    }
+    
+    class PetType {
+    }
+    
+    NamedEntity <|-- Person
+    NamedEntity <|-- Specialty
+    NamedEntity <|-- PetType
+    
+    Person <|-- Owner
+    Person <|-- Vet
+    
+    BaseEntity <|-- Visit
+    
+    Owner "1" --> "*" Pet : owns
+    Pet "1" --> "*" Visit : has
+    Pet --> "1" PetType : has
+    Vet "*" --> "*" Specialty : has

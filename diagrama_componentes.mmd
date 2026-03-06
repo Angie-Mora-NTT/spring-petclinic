@@ -1,0 +1,59 @@
+graph TB
+    subgraph "Capa de Presentación"
+        WC[WelcomeController]
+        OC[OwnerController]
+        PC[PetController]
+        VC[VisitController]
+        VetC[VetController]
+    end
+    
+    subgraph "Capa de Servicio"
+        OR[OwnerRepository]
+        PTR[PetTypeRepository]
+        VR[VetRepository]
+    end
+    
+    subgraph "Capa de Dominio"
+        Owner[Owner Entity]
+        Pet[Pet Entity]
+        Visit[Visit Entity]
+        Vet[Vet Entity]
+        Specialty[Specialty Entity]
+        PetType[PetType Entity]
+    end
+    
+    subgraph "Capa de Infraestructura"
+        JPA[JPA/Hibernate]
+        DB[(Base de Datos)]
+        Cache[Caffeine Cache]
+    end
+    
+    subgraph "Frameworks"
+        SB[Spring Boot]
+        MVC[Spring MVC]
+        Thymeleaf[Thymeleaf]
+        Validation[Bean Validation]
+    end
+    
+    WC --> Thymeleaf
+    OC --> Thymeleaf
+    PC --> Thymeleaf
+    VC --> Thymeleaf
+    VetC --> Thymeleaf
+    
+    OC --> OR
+    PC --> OR
+    PC --> PTR
+    VC --> OR
+    VetC --> VR
+    
+    OR --> JPA
+    PTR --> JPA
+    VR --> JPA
+    
+    JPA --> DB
+    JPA --> Cache
+    
+    SB --> MVC
+    SB --> JPA
+    SB --> Validation
